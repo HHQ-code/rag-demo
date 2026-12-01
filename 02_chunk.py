@@ -1,47 +1,20 @@
 """第 2 步：把长文本切成小块。
 
 用法：
-    python 02_chunk.py              # 默认读 STM32.pdf
-    python 02_chunk.py ESP32.pdf
+    python 02_chunk.py              # 默认读 ESP32.pdf
+    python 02_chunk.py AFE78101.pdf
 """
 
 import sys
+from chunking import extract_pages,chunk_text
 from pathlib import Path
-
-from pypdf import PdfReader
-
+import sys
 DATA_DIR = Path("data")
-
 CHUNK_SIZE = 500
 OVERLAP = 50
 
-
-def extract_pages(pdf_path: Path) -> list[tuple[int, str]]:
-    """提取每页文字，返回 [(页码, 文本), ...]，跳过空页。"""
-    reader = PdfReader(pdf_path)
-    pages = []
-    for i, page in enumerate(reader.pages):
-        text = page.extract_text() or ""
-        if text.strip():
-            pages.append((i + 1, text))
-    return pages
-
-
-def chunk_text(text: str, size: int, overlap: int) -> list[str]:
-    """把文本切成 size 大小的块，相邻块重叠 overlap 个字符。"""
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = start + size
-        chunks.append(text[start:end])
-        if end >= len(text):
-            break
-        start = end - overlap
-    return chunks
-
-
 def main():
-    filename = sys.argv[1] if len(sys.argv) > 1 else "STM32.pdf"
+    filename = sys.argv[1] if len(sys.argv) > 1 else "ESP32.pdf"
     pdf_path = DATA_DIR / filename
 
     if not pdf_path.exists():

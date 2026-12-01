@@ -1,8 +1,8 @@
 """第 1 步：把 PDF 读成文字，看看质量如何。
 
 用法：
-    python 01_read_pdf.py              # 默认读 STM32.pdf
-    python 01_read_pdf.py ESP32.pdf    # 读指定文件
+    python 01_read_pdf.py              # 默认读 ESP32.pdf
+    python 01_read_pdf.py AFE78101.pdf    # 读指定文件
 """
 
 import sys
@@ -12,7 +12,7 @@ from pypdf import PdfReader
 
 DATA_DIR = Path("data")
 
-filename = sys.argv[1] if len(sys.argv) > 1 else "STM32.pdf"
+filename = sys.argv[1] if len(sys.argv) > 1 else "ESP32.pdf"
 pdf_path = DATA_DIR / filename
 
 if not pdf_path.exists():
