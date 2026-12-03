@@ -37,7 +37,10 @@ def main():
         chroma.delete_collection(COLLECTION_NAME)
     except Exception:
         pass
-    collection = chroma.create_collection(COLLECTION_NAME)
+    collection = chroma.create_collection(
+    COLLECTION_NAME,
+    metadata={"hnsw:space": "cosine"},
+)
 
     ids, docs, metas = [], [], []
 

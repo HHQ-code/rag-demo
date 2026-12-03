@@ -8,7 +8,6 @@
 import sys
 from chunking import extract_pages,chunk_text
 from pathlib import Path
-import sys
 DATA_DIR = Path("data")
 CHUNK_SIZE = 500
 OVERLAP = 50
